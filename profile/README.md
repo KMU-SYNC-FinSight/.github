@@ -30,14 +30,14 @@ FinSight는 매장 운영자가 올린 영상과 매출 CSV를 모아 방문객�
 flowchart LR
     client["React PWA<br/>Vercel"]
     subgraph ec2["AWS EC2"]
-        caddy["Caddy<br/>HTTPS"] --> api["Spring Boot API<br/>Docker"]
+        nginx["Nginx<br/>HTTPS"] --> api["Spring Boot API<br/>Docker"]
     end
     db[("PostgreSQL<br/>Supabase")]
     storage[("Amazon S3<br/>또는 서버 볼륨")]
     kakao["Kakao OAuth"]
     ai["FastAPI 분석 서버"]
 
-    client -->|"REST API + JWT"| caddy
+    client -->|"REST API + JWT"| nginx
     api -->|"JDBC"| db
     api -->|"CSV·영상 원본"| storage
     api --> kakao
@@ -161,7 +161,7 @@ sequenceDiagram
 | 데이터·저장소 | PostgreSQL 17, Amazon S3, Caffeine |
 | 인증·제한 | JWT, Kakao OAuth, Bucket4j |
 | 테스트 | JUnit 5, Testcontainers, Spring Modulith Test |
-| 배포 | Docker, GitHub Actions, GHCR, AWS EC2, Caddy, Vercel |
+| 배포 | Docker, GitHub Actions, GHCR, AWS EC2, Nginx, Vercel |
 
 서버는 `main`에 반영되면 테스트, 이미지 빌드, EC2 배포가 자동으로 이어집니다. 새 컨테이너가 제때 응답하지 않으면 이전 이미지로 되돌립니다.
 
